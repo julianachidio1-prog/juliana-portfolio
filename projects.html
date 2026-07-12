@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Juliana Okoronkwo</title>
+  <meta name="description" content="Data Science and web development projects by Juliana Okoronkwo, MIVA Open University student." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="nav-logo">Juliana O.</a>
+      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- =================== END SHARED HEADER ========================= -->
+
+
+  <main id="main-content">
+
+    <!-- ==================== PAGE BANNER ========================== -->
+    <section class="page-banner" aria-label="Page title">
+      <div class="container">
+        <h1 class="page-banner-title">Projects</h1>
+        <p class="page-banner-sub">Things I've built, mostly for coursework, occasionally for curiosity</p>
+      </div>
+    </section>
+    <!-- ================= END PAGE BANNER ========================= -->
+
+
+    <!-- =================== PROJECT GRID SECTION ================== -->
+    <!--
+      CSS GRID layout — three columns at desktop, one column at mobile.
+      This satisfies the Grid requirement for the Projects page.
+      Hover animation: scale + shadow lift, defined in style.css.
+    -->
+    <section class="projects-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading" class="section-title">My Projects</h2>
+
+        <div class="projects-grid">
+
+          <!-- ---- PROJECT CARD 1 ---- -->
+          <article class="project-card" id="project-portfolio">
+            <!--
+              Replace assets/images/project1.jpg with a screenshot
+              of this project once it's hosted.
+            -->
+            <div class="project-card-img-wrapper">
+              <img
+                src="assets/images/project1.jpg"
+                alt="Screenshot of Juliana Okoronkwo's COS 106 academic portfolio website"
+                class="project-card-img"
+                onerror="this.parentElement.classList.add('img-fallback')"
+              />
+              <div class="project-card-img-placeholder" aria-hidden="true">
+                <span>🌐</span>
+              </div>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <h3 class="project-card-title">COS 106 Academic Portfolio</h3>
+              <p class="project-card-desc">
+                This is the project you're looking at right now. It started as
+                a lab assessment for my web technologies course and turned into
+                something I actually wanted to spend time on. Five pages, plain
+                HTML/CSS/JS, no frameworks — all built by hand so I could
+                understand what each part does.
+              </p>
+              <div class="project-card-links">
+                <a
+                  href="#"
+                  class="btn btn-primary project-btn"
+                  aria-label="View live site for COS 106 Academic Portfolio"
+                >Live Site</a>
+                <a
+                  href="https://github.com/juliana-okoronkwo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline project-btn"
+                  aria-label="View GitHub repository for COS 106 Academic Portfolio"
+                >GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---- PROJECT CARD 2 ---- -->
+          <article class="project-card" id="project-data-exploration">
+            <div class="project-card-img-wrapper">
+              <img
+                src="assets/images/project2.jpg"
+                alt="Screenshot of a Python data exploration notebook showing charts and statistics"
+                class="project-card-img"
+                onerror="this.parentElement.classList.add('img-fallback')"
+              />
+              <div class="project-card-img-placeholder" aria-hidden="true">
+                <span>📊</span>
+              </div>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Matplotlib</span>
+              </div>
+              <h3 class="project-card-title">Nigerian Food Price Analysis</h3>
+              <p class="project-card-desc">
+                A beginner data exploration project using a publicly available
+                dataset of staple food prices across Nigerian states. I used
+                Python and Pandas to clean the data and Matplotlib to plot price
+                trends over time. It was rougher than I expected. The dataset had
+                a lot of missing values and inconsistent formatting, so half the
+                project ended up being about cleaning rather than analysis.
+              </p>
+              <div class="project-card-links">
+                <a
+                  href="https://github.com/juliana-okoronkwo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline project-btn"
+                  aria-label="View GitHub repository for Nigerian Food Price Analysis"
+                >GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---- PROJECT CARD 3 ---- -->
+          <article class="project-card" id="project-quiz-app">
+            <div class="project-card-img-wrapper">
+              <img
+                src="assets/images/project3.jpg"
+                alt="Screenshot of a statistics quiz application showing a multiple-choice question"
+                class="project-card-img"
+                onerror="this.parentElement.classList.add('img-fallback')"
+              />
+              <div class="project-card-img-placeholder" aria-hidden="true">
+                <span>🧮</span>
+              </div>
+            </div>
+
+            <div class="project-card-body">
+              <div class="project-tags">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <h3 class="project-card-title">Statistics Revision Quiz</h3>
+              <p class="project-card-desc">
+                A small browser-based quiz I built to help myself revise for my
+                STA 101 exam. It cycles through multiple-choice questions, tracks
+                a score, and shows a summary at the end. Nothing fancy — just
+                a JavaScript array of question objects and some DOM manipulation
+                to render them. It actually worked well enough that I shared it
+                with a few classmates.
+              </p>
+              <div class="project-card-links">
+                <a
+                  href="#"
+                  class="btn btn-primary project-btn"
+                  aria-label="View live demo of Statistics Revision Quiz"
+                >Live Demo</a>
+                <a
+                  href="https://github.com/juliana-okoronkwo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline project-btn"
+                  aria-label="View GitHub repository for Statistics Revision Quiz"
+                >GitHub</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <!-- end .projects-grid -->
+      </div>
+    </section>
+    <!-- ================ END PROJECT GRID SECTION ================= -->
+
+
+    <!-- ================= MULTIMEDIA SECTION ====================== -->
+    <!--
+      MULTIMEDIA ELEMENT — Phase 4 requirement.
+      This <video> tag is properly structured and accessible.
+      To use your own video:
+        1. Drop your video file into assets/videos/ (e.g. demo.mp4)
+        2. Replace the src value below: src="assets/videos/demo.mp4"
+      The poster attribute shows a thumbnail while the video loads.
+      Controls are enabled so the user can play/pause/volume adjust.
+    -->
+    <section class="media-section" aria-labelledby="media-heading">
+      <div class="container">
+        <h2 id="media-heading" class="section-title">Project Demo</h2>
+        <p class="media-intro">
+          Below is a short walkthrough of the Statistics Revision Quiz in action.
+          Drop your own video into <code>assets/videos/demo.mp4</code> to replace
+          the placeholder.
+        </p>
+
+        <div class="video-wrapper" role="region" aria-label="Project demonstration video">
+          <!--
+            PLACEHOLDER VIDEO — replace src with your actual file.
+            The <source> tag lets the browser pick the best format it supports.
+            The text inside <video> shows only if the browser can't play video at all.
+          -->
+          <video
+            id="project-demo-video"
+            class="demo-video"
+            controls
+            width="100%"
+            preload="metadata"
+            aria-label="Demonstration video for the Statistics Revision Quiz project"
+          >
+            <!-- Primary source — replace this path with your video file -->
+            <source src="assets/videos/demo.mp4" type="video/mp4" />
+
+            <!-- Fallback message for very old browsers that can't play HTML5 video -->
+            <p>
+              Your browser doesn't support the HTML5 video element.
+              <a href="assets/videos/demo.mp4">Download the demo video</a> instead.
+            </p>
+          </video>
+
+          <!-- Caption shown below the video -->
+          <p class="video-caption">
+            Demo: Statistics Revision Quiz (built with vanilla JavaScript)
+          </p>
+        </div>
+
+      </div>
+    </section>
+    <!-- ============== END MULTIMEDIA SECTION ===================== -->
+
+  </main>
+
+
+  <!-- ===================== SHARED FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        &copy; 2025 Juliana Okoronkwo | Matric No: 2025/B/DSC/0197 |
+        <a href="mailto:j.okoronkwo6722@miva.edu.ng">j.okoronkwo6722@miva.edu.ng</a>
+      </p>
+      <p>Data Science | MIVA Open University | COS 106 Portfolio</p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER ======================== -->
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

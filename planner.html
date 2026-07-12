@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Planner | Juliana Okoronkwo</title>
+  <meta name="description" content="Juliana Okoronkwo's academic task planner — built with vanilla JavaScript DOM manipulation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="nav-logo">Juliana O.</a>
+      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- =================== END SHARED HEADER ========================= -->
+
+
+  <main id="main-content">
+
+    <!-- ==================== PAGE BANNER ========================== -->
+    <section class="page-banner" aria-label="Page title">
+      <div class="container">
+        <h1 class="page-banner-title">Academic Planner</h1>
+        <p class="page-banner-sub">Track tasks and assignments (built with vanilla JavaScript)</p>
+      </div>
+    </section>
+    <!-- ================= END PAGE BANNER ========================= -->
+
+
+    <!-- =================== PLANNER APP ========================== -->
+    <section class="planner-section" aria-labelledby="planner-heading">
+      <div class="container">
+
+        <!-- Visually hidden heading for screen readers -->
+        <h2 id="planner-heading" class="visually-hidden">Task List</h2>
+
+        <div class="planner-app" role="application" aria-label="Academic task planner">
+
+          <!-- --- PLANNER HEADER (counter + clear all) --- -->
+          <div class="planner-header">
+            <div class="planner-header-left">
+              <span class="planner-title-text">My Tasks</span>
+              <!--
+                Task counter — updated by JS every time the list changes.
+                Shows how many tasks are still pending (not yet completed).
+              -->
+              <span class="task-counter" id="task-counter" aria-live="polite" aria-atomic="true">
+                0 remaining
+              </span>
+            </div>
+            <button
+              class="btn-clear-all"
+              id="btn-clear-all"
+              aria-label="Clear all completed tasks"
+            >Clear completed</button>
+          </div>
+
+          <!-- --- ADD TASK INPUT ROW --- -->
+          <!--
+            The form wraps the input + button so pressing Enter submits it.
+            We prevent the default form submission in JS and handle it manually.
+          -->
+          <form class="add-task-form" id="add-task-form" aria-label="Add new task">
+            <label for="task-input" class="visually-hidden">New task description</label>
+            <input
+              type="text"
+              id="task-input"
+              class="task-input"
+              placeholder="Add a new task, e.g. 'Finish STA 101 assignment'"
+              maxlength="200"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="task-input-error"
+            />
+            <button type="submit" class="btn btn-primary btn-add-task" id="btn-add-task">
+              + Add Task
+            </button>
+          </form>
+
+          <!-- Validation error message — shown/hidden by JS, empty by default -->
+          <p
+            class="input-error"
+            id="task-input-error"
+            role="alert"
+            aria-live="assertive"
+          ></p>
+
+          <!-- --- FILTER TABS --- -->
+          <!--
+            Three filter buttons: All / Active / Completed.
+            JS reads the active filter and decides which tasks to render.
+          -->
+          <div class="filter-tabs" role="group" aria-label="Filter tasks">
+            <button class="filter-tab active" id="filter-all"       data-filter="all"       aria-pressed="true" >All</button>
+            <button class="filter-tab"         id="filter-active"   data-filter="active"    aria-pressed="false">Active</button>
+            <button class="filter-tab"         id="filter-completed" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+
+          <!-- --- TASK LIST --- -->
+          <!--
+            This <ul> is emptied and re-built from the tasks array every time
+            addTask(), toggleTask(), or deleteTask() is called.
+            That pattern — clear + re-render from source-of-truth array — is the
+            core DOM manipulation technique being demonstrated here.
+          -->
+          <ul class="task-list" id="task-list" aria-label="Task list" aria-live="polite">
+            <!-- Tasks are injected here by renderTasks() in planner.js -->
+          </ul>
+
+          <!-- Empty state — shown by JS when the filtered list has no items -->
+          <div class="empty-state" id="empty-state" hidden aria-hidden="true">
+            <span class="empty-icon" aria-hidden="true">📋</span>
+            <p id="empty-state-message">No tasks yet. Add one above to get started.</p>
+          </div>
+
+        </div>
+        <!-- end .planner-app -->
+
+      </div>
+    </section>
+    <!-- ================ END PLANNER APP ========================= -->
+
+  </main>
+
+
+  <!-- ===================== SHARED FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        &copy; 2025 Juliana Okoronkwo | Matric No: 2025/B/DSC/0197 |
+        <a href="mailto:j.okoronkwo6722@miva.edu.ng">j.okoronkwo6722@miva.edu.ng</a>
+      </p>
+      <p>Data Science | MIVA Open University | COS 106 Portfolio</p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER ======================== -->
+
+  <!-- Shared nav JS -->
+  <script src="js/main.js"></script>
+  <!-- Planner JS — must come AFTER the DOM elements above are rendered -->
+  <script src="js/planner.js"></script>
+
+</body>
+</html>

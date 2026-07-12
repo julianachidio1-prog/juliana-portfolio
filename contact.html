@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Juliana Okoronkwo</title>
+  <meta name="description" content="Get in touch with Juliana Okoronkwo, Data Science student at MIVA Open University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="nav-logo">Juliana O.</a>
+      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- =================== END SHARED HEADER ========================= -->
+
+
+  <main id="main-content">
+
+    <!-- ==================== PAGE BANNER ========================== -->
+    <section class="page-banner" aria-label="Page title">
+      <div class="container">
+        <h1 class="page-banner-title">Contact</h1>
+        <p class="page-banner-sub">Send me a message and I'll get back to you</p>
+      </div>
+    </section>
+    <!-- ================= END PAGE BANNER ========================= -->
+
+
+    <!-- =================== CONTACT SECTION ======================= -->
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" class="visually-hidden">Contact Form</h2>
+
+        <div class="contact-layout">
+
+          <!-- --- LEFT: Contact info panel --- -->
+          <aside class="contact-info" aria-label="Contact information">
+            <h3 class="contact-info-title">Get in touch</h3>
+            <p class="contact-info-intro">
+              Feel free to reach out about anything — coursework questions,
+              collaboration ideas, or just to connect with a fellow student.
+            </p>
+
+            <!-- Contact details list -->
+            <ul class="contact-details">
+              <li class="contact-detail-item">
+                <span class="cd-icon" aria-hidden="true">📧</span>
+                <div>
+                  <span class="cd-label">Email</span>
+                  <a href="mailto:j.okoronkwo6722@miva.edu.ng" class="cd-value">
+                    j.okoronkwo6722@miva.edu.ng
+                  </a>
+                </div>
+              </li>
+              <li class="contact-detail-item">
+                <span class="cd-icon" aria-hidden="true">🎓</span>
+                <div>
+                  <span class="cd-label">Institution</span>
+                  <span class="cd-value">MIVA Open University</span>
+                </div>
+              </li>
+              <li class="contact-detail-item">
+                <span class="cd-icon" aria-hidden="true">📊</span>
+                <div>
+                  <span class="cd-label">Department</span>
+                  <span class="cd-value">Data Science</span>
+                </div>
+              </li>
+              <li class="contact-detail-item">
+                <span class="cd-icon" aria-hidden="true">🪪</span>
+                <div>
+                  <span class="cd-label">Matric No</span>
+                  <span class="cd-value">2025/B/DSC/0197</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Response time note -->
+            <div class="response-note">
+              <span aria-hidden="true">⏱</span>
+              I check messages every few days. I'll respond as soon as I can.
+            </div>
+          </aside>
+
+          <!-- --- RIGHT: Contact form --- -->
+          <div class="contact-form-wrapper">
+
+            <!--
+              SUCCESS MESSAGE — hidden by default.
+              JS shows this and hides the form when all fields pass validation.
+            -->
+            <div
+              class="form-success"
+              id="form-success"
+              hidden
+              aria-live="polite"
+              aria-atomic="true"
+              role="status"
+            >
+              <span class="success-icon" aria-hidden="true">✅</span>
+              <h3>Message sent!</h3>
+              <p>
+                Thanks for reaching out. I'll get back to you within a few days.
+                (Note: this is a front-end demo, so no email was actually sent.)
+              </p>
+              <button class="btn btn-outline" id="btn-send-another">Send another message</button>
+            </div>
+
+            <!--
+              THE CONTACT FORM
+              Each field sits inside a .form-group which contains:
+                - a <label>
+                - the <input> or <textarea>
+                - an error <span> that JS writes into when validation fails
+            -->
+            <form
+              class="contact-form"
+              id="contact-form"
+              novalidate
+              aria-label="Contact form"
+            >
+              <!--
+                novalidate turns off the browser's built-in HTML5 validation
+                bubbles so our custom JS messages show instead.
+              -->
+
+              <!-- Name -->
+              <div class="form-group" id="group-name">
+                <label class="form-label" for="field-name">
+                  Full Name <span class="required-mark" aria-label="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="field-name"
+                  name="name"
+                  class="form-input"
+                  placeholder="e.g. Ada Obi"
+                  autocomplete="name"
+                  aria-required="true"
+                  aria-describedby="error-name"
+                />
+                <!-- Error message — empty by default, filled by JS -->
+                <span class="form-error" id="error-name" role="alert" aria-live="assertive"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group" id="group-email">
+                <label class="form-label" for="field-email">
+                  Email Address <span class="required-mark" aria-label="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="field-email"
+                  name="email"
+                  class="form-input"
+                  placeholder="e.g. ada@example.com"
+                  autocomplete="email"
+                  aria-required="true"
+                  aria-describedby="error-email"
+                />
+                <span class="form-error" id="error-email" role="alert" aria-live="assertive"></span>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group" id="group-phone">
+                <label class="form-label" for="field-phone">
+                  Phone Number <span class="required-mark" aria-label="required">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="field-phone"
+                  name="phone"
+                  class="form-input"
+                  placeholder="e.g. 08012345678"
+                  autocomplete="tel"
+                  aria-required="true"
+                  aria-describedby="error-phone"
+                />
+                <span class="form-error" id="error-phone" role="alert" aria-live="assertive"></span>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group" id="group-message">
+                <label class="form-label" for="field-message">
+                  Message <span class="required-mark" aria-label="required">*</span>
+                </label>
+                <textarea
+                  id="field-message"
+                  name="message"
+                  class="form-input form-textarea"
+                  placeholder="What would you like to say?"
+                  rows="5"
+                  aria-required="true"
+                  aria-describedby="error-message"
+                ></textarea>
+                <span class="form-error" id="error-message" role="alert" aria-live="assertive"></span>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" class="btn btn-primary form-submit-btn" id="btn-submit">
+                Send Message
+              </button>
+
+            </form>
+            <!-- end #contact-form -->
+
+          </div>
+          <!-- end .contact-form-wrapper -->
+
+        </div>
+        <!-- end .contact-layout -->
+
+      </div>
+    </section>
+    <!-- ================ END CONTACT SECTION ====================== -->
+
+  </main>
+
+
+  <!-- ===================== SHARED FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        &copy; 2025 Juliana Okoronkwo | Matric No: 2025/B/DSC/0197 |
+        <a href="mailto:j.okoronkwo6722@miva.edu.ng">j.okoronkwo6722@miva.edu.ng</a>
+      </p>
+      <p>Data Science | MIVA Open University | COS 106 Portfolio</p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER ======================== -->
+
+  <script src="js/main.js"></script>
+  <script src="js/contact-validation.js"></script>
+
+</body>
+</html>

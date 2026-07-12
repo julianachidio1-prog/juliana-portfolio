@@ -1,0 +1,1842 @@
+/* ============================================================
+   style.css — Juliana Okoronkwo | COS 106 Portfolio
+   Shared stylesheet for all five pages.
+   Phase 1: CSS reset + design tokens.
+   ============================================================ */
+
+/* ---------- 1. CSS RESET ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  /* Prevent layout shift when a scrollbar appears */
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ---------- 2. DESIGN TOKENS (CSS Custom Properties) ---------- */
+:root {
+  /* Colour palette — "Midnight Scholar"
+     Deep navy base, warm amber accent, soft off-white text. */
+  --bg:          #0f1623;
+  --bg-surface:  #1a2235;
+  --bg-card:     #1f2c42;
+  --border:      #2e3f5c;
+  --text:        #e8edf5;
+  --text-muted:  #8a9ab8;
+  --accent:      #f4a535;
+  --accent-dark: #d4891c;
+  --accent-soft: rgba(244, 165, 53, 0.12);
+  --success:     #4caf7d;
+  --error:       #e05c5c;
+  --radius:      10px;
+  --shadow:      0 4px 24px rgba(0, 0, 0, 0.4);
+  --transition:  0.25s ease;
+}
+
+/* ---------- 3. TYPOGRAPHY ---------- */
+/* Inter from Google Fonts — imported in each HTML <head> */
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 0.5rem; }
+h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+
+p  { margin-bottom: 1rem; color: var(--text-muted); }
+p:last-child { margin-bottom: 0; }
+
+/* ---------- 4. LAYOUT UTILITIES ---------- */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;          /* pushes footer to bottom */
+  padding: 0;       /* individual sections own their padding;
+                       the old 3rem here caused double-spacing
+                       on pages that start with .page-banner */
+}
+
+.section-title {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  color: var(--text);
+  margin-bottom: 1.8rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+/* ---------- 5. SHARED HEADER & NAV ---------- */
+
+/* Skip-to-content link — hidden until focused via keyboard.
+   Lets keyboard/screen-reader users bypass the nav immediately. */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 0;
+  background: var(--accent);
+  color: #0f1623;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.2rem;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+  text-decoration: none;
+}
+
+.site-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  /* Subtle backdrop blur for a premium frosted-glass feel */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* Add a tiny shadow so the header lifts above page content on scroll */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.nav-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.nav-logo:hover { text-decoration: none; }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  text-decoration: none;
+}
+
+/* Hamburger button — hidden on desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Hamburger open state — JS adds .open class to button */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 6. SHARED FOOTER ---------- */
+.site-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.site-footer p + p {
+  margin-top: 0.15rem;
+}
+
+.site-footer a {
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+.site-footer a:hover {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+/* ---------- 7. BUTTON STYLES ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0f1623;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(244, 165, 53, 0.35);
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* ---------- 8. KEYBOARD FOCUS STYLES ---------- */
+/*
+  :focus-visible fires only on keyboard navigation, not mouse clicks.
+  This gives keyboard users a clear indicator without adding
+  a visible ring to every mouse-clicked element.
+*/
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Buttons that are styled as filled/outline already have clear
+   visual states, so we use a sharper ring for them specifically. */
+.btn:focus-visible,
+.hamburger:focus-visible,
+.task-toggle:focus-visible,
+.task-delete:focus-visible,
+.filter-tab:focus-visible,
+.btn-clear-all:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 9. RESPONSIVE — MOBILE NAV ---------- */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 0;
+    /* Mobile menu sits above all page content */
+    z-index: 199;
+    /* Slide-down animation when the menu opens */
+    animation: menu-open 0.2s ease forwards;
+  }
+
+  @keyframes menu-open {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 0.75rem 1.5rem;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .nav-links a.active,
+  .nav-links a:hover {
+    border-left-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .site-header {
+    position: sticky; /* Keep sticky even on mobile so nav follows scroll */
+  }
+}
+
+@media (max-width: 480px) {
+  main { padding: 2rem 0; }
+  h1   { font-size: 1.8rem; }
+}
+
+
+/* ============================================================
+   PHASE 5 — ACADEMIC PLANNER PAGE STYLES
+   ============================================================ */
+
+/* ---------- 25. PLANNER SECTION WRAPPER ---------- */
+.planner-section {
+  padding: 3rem 0 5rem;
+}
+
+/* ---------- 26. PLANNER APP CONTAINER ---------- */
+/*
+  The planner "card" — white-bordered container that holds
+  the entire app: header, input, filter tabs, task list.
+*/
+.planner-app {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  max-width: 700px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- 27. PLANNER HEADER (counter + clear button) ---------- */
+.planner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.planner-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.planner-title-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* The "X tasks remaining" counter badge */
+.task-counter {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(244, 165, 53, 0.25);
+  /* aria-live="polite" is set in HTML so screen readers
+     announce changes to this element automatically */
+}
+
+/* "Clear completed" link-style button */
+.btn-clear-all {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: color var(--transition), background var(--transition);
+}
+
+.btn-clear-all:hover {
+  color: var(--error);
+  background: rgba(224, 92, 92, 0.08);
+}
+
+/* ---------- 28. ADD TASK FORM ---------- */
+.add-task-form {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem 0.5rem;
+}
+
+.task-input {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* Highlight ring when focused */
+.task-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(244, 165, 53, 0.18);
+}
+
+/* Error state — JS adds this class when validation fails */
+.task-input.input-invalid {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(224, 92, 92, 0.18);
+}
+
+.btn-add-task {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.1rem;
+}
+
+/* --- Validation error message paragraph --- */
+.input-error {
+  color: var(--error);
+  font-size: 0.8rem;
+  padding: 0 1.5rem 0.25rem;
+  min-height: 1.2em;     /* reserve space so the form doesn't jump */
+  margin-bottom: 0;
+  transition: opacity var(--transition);
+}
+
+/* ---------- 29. FILTER TABS ---------- */
+.filter-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-tab {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.filter-tab:hover {
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Active filter tab highlighted in amber */
+.filter-tab.active {
+  color: var(--accent);
+  background: rgba(244, 165, 53, 0.12);
+  border-color: rgba(244, 165, 53, 0.3);
+}
+
+/* ---------- 30. TASK LIST ---------- */
+.task-list {
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+}
+
+/* ---------- 31. INDIVIDUAL TASK ITEM ---------- */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid rgba(46, 63, 92, 0.5);
+  transition: background var(--transition);
+  /* Slide-in animation when a new task appears */
+  animation: slide-in 0.2s ease forwards;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* --- Toggle (checkbox-style) button --- */
+.task-toggle {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;       /* prevent squishing on narrow screens */
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: transparent;    /* checkmark hidden until .task-item--done */
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    color var(--transition);
+}
+
+.task-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* Done state — amber filled circle with white checkmark */
+.task-item--done .task-toggle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f1623;        /* dark tick on amber background */
+}
+
+/* --- Task text --- */
+.task-text {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.4;
+  transition: color var(--transition), text-decoration var(--transition);
+}
+
+/*
+  DONE STATE — strikethrough + faded text.
+  Applied when JS adds the .task-item--done class to the <li>.
+  This is the "visual style change" required by the brief.
+*/
+.task-item--done .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* --- Delete button --- */
+.task-delete {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;              /* hidden by default — only visible on row hover */
+  transition: opacity var(--transition), background var(--transition), color var(--transition);
+}
+
+/* Show delete button when hovering over the task row */
+.task-item:hover .task-delete {
+  opacity: 1;
+}
+
+.task-delete:hover {
+  background: rgba(224, 92, 92, 0.12);
+  color: var(--error);
+}
+
+/* ---------- 32. EMPTY STATE ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* ---------- 33. VISUALLY HIDDEN UTILITY ---------- */
+/*
+  Hides elements visually but keeps them accessible to
+  screen readers. Used for the <h2> and the <label>
+  that label the planner form.
+*/
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 34. PLANNER RESPONSIVE ---------- */
+@media (max-width: 600px) {
+  .planner-app {
+    border-radius: 10px;
+  }
+
+  .add-task-form {
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  .btn-add-task {
+    width: 100%;
+    text-align: center;
+  }
+
+  .task-delete {
+    opacity: 1;  /* always visible on touch screens — no hover state */
+  }
+
+  .planner-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* ============================================================
+   PHASE 4 — PROJECTS PAGE STYLES
+   ============================================================ */
+
+/* ---------- 20. PROJECTS SECTION WRAPPER ---------- */
+.projects-section {
+  padding: 4rem 0;
+}
+
+/* ---------- 21. PROJECT CARD GRID ---------- */
+/*
+  CSS Grid — three equal columns at desktop.
+  auto-fit + minmax makes it responsive automatically:
+    - 3 cols at desktop (>900px)
+    - 2 cols at tablet
+    - 1 col at mobile
+*/
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- 22. PROJECT CARD ---------- */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /*
+    HOVER ANIMATION — scale lift + shadow glow.
+    The transition is on the card itself so it applies to
+    both transform and box-shadow simultaneously.
+  */
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--accent);
+  border-color: var(--accent);
+}
+
+/* --- Card image area --- */
+.project-card-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;        /* consistent proportions regardless of image size */
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.project-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-card-img {
+  transform: scale(1.04);      /* subtle zoom on the image when card is hovered */
+}
+
+/* Emoji placeholder — shown when the actual screenshot image isn't present yet.
+   Triggered by the onerror handler adding .img-fallback to the wrapper. */
+.project-card-img-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--bg-surface);
+}
+
+.project-card-img-wrapper.img-fallback .project-card-img-placeholder {
+  display: flex;
+}
+
+.project-card-img-wrapper.img-fallback .project-card-img {
+  display: none;
+}
+
+/* --- Card body --- */
+.project-card-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;                /* stretches body so all cards reach the same height */
+  gap: 0.6rem;
+}
+
+/* --- Technology tags --- */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  background: rgba(244, 165, 53, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(244, 165, 53, 0.25);
+}
+
+/* --- Card title --- */
+.project-card-title {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+/* --- Card description --- */
+.project-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  flex: 1;               /* pushes the link row to the bottom of the card */
+  margin-bottom: 0;
+}
+
+/* --- Card link buttons --- */
+.project-card-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;      /* pins button row to the bottom even when desc heights vary */
+  padding-top: 0.5rem;
+}
+
+.project-btn {
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+}
+
+/* ---------- 23. MULTIMEDIA / VIDEO SECTION ---------- */
+.media-section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.media-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  max-width: 680px;
+}
+
+.media-intro code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  background: var(--bg-card);
+  color: var(--accent);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+/* Video wrapper — gives the player a card-style container */
+.video-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 780px;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  background: #000;
+  /* When no video file exists, the player shows a black rectangle.
+     That's intentional — it shows the <video> element is there and wired. */
+}
+
+.video-caption {
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  margin-bottom: 0;
+  font-style: italic;
+}
+
+/* ---------- 24. PROJECTS PAGE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card-links {
+    flex-direction: column;
+  }
+
+  .project-btn {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-section { padding: 2.5rem 0; }
+  .media-section     { padding: 2.5rem 0; }
+}
+
+/* ============================================================
+   PHASE 3 — ABOUT PAGE STYLES
+   Also includes the shared .page-banner used on all inner pages.
+   ============================================================ */
+
+/* ---------- 13. SHARED INNER-PAGE BANNER ---------- */
+/*
+   Used on About, Projects, Planner, and Contact pages.
+   Gives every inner page a consistent top identity block.
+*/
+.page-banner {
+  padding: 3.5rem 0 2.5rem;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(244, 165, 53, 0.06) 0%, transparent 60%),
+    var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-banner-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  background: linear-gradient(135deg, #ffffff 0%, #c8d4ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.4rem;
+}
+
+.page-banner-sub {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+/* ---------- 14. SHARED ABOUT-PAGE SECTION WRAPPER ---------- */
+.about-section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Alternate background for visual rhythm between sections */
+.about-section--alt {
+  background: var(--bg-surface);
+}
+
+/* ---------- 15. EDUCATION TIMELINE ---------- */
+.timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 2rem;
+}
+
+/* Vertical line running down the timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Dot / marker on the vertical line */
+.timeline-marker {
+  position: absolute;
+  left: -2rem;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(244, 165, 53, 0.25);
+}
+
+.timeline-body {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+.timeline-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  background: var(--border);
+  color: var(--text-muted);
+}
+
+.timeline-badge--current {
+  background: rgba(244, 165, 53, 0.15);
+  color: var(--accent);
+}
+
+.timeline-org {
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 0.1rem;
+}
+
+.timeline-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.timeline-detail {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 0.75rem;
+}
+
+/* Courses list inside timeline card */
+.course-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.course-list li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.course-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- 16. CAREER ASPIRATIONS GRID ---------- */
+.aspirations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.aspiration-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.aspiration-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.asp-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.aspiration-card h3 {
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.aspiration-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+/* ---------- 17. SKILLS SECTION ---------- */
+.skills-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+/*
+  CSS GRID layout for skills — three columns at desktop,
+  one column at mobile. This satisfies the Grid requirement
+  for the About page.
+*/
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.skill-group-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-item {
+  margin-bottom: 1.1rem;
+}
+
+.skill-item:last-child {
+  margin-bottom: 0;
+}
+
+.skill-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+
+.skill-name {
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.skill-percent {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bar track */
+.skill-bar {
+  height: 7px;
+  background: var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/*
+  Bar fill — width is controlled by --bar-width inline CSS custom property.
+  The animation grows the bar from 0 to its target width on page load.
+  This is pure CSS: no JavaScript required.
+*/
+.skill-bar-fill {
+  height: 100%;
+  width: var(--bar-width);
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  border-radius: 20px;
+  animation: grow-bar 1s ease forwards;
+  /* Bars start at 0 and grow to --bar-width */
+  transform-origin: left;
+}
+
+@keyframes grow-bar {
+  from { width: 0; }
+  to   { width: var(--bar-width); }
+}
+
+/* ---------- 18. HOBBIES SECTION ---------- */
+.hobbies-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hobby-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  transition: border-color var(--transition);
+}
+
+.hobby-card:hover {
+  border-color: var(--accent);
+}
+
+.hobby-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.hobby-card h3 {
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.hobby-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* ---------- 19. ABOUT PAGE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .aspirations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hobby-card {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+/* ============================================================
+   PHASE 2 — HOMEPAGE STYLES
+   ============================================================ */
+
+/* ---------- 9. HERO SECTION ---------- */
+.hero {
+  padding: 5rem 0 4rem;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(244, 165, 53, 0.07) 0%, transparent 65%),
+    var(--bg);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+/* --- Profile photo --- */
+.hero-photo-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hero-photo {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 0 8px rgba(244, 165, 53, 0.15);
+}
+
+/* Fallback shown via JS onerror when the real photo isn't there yet */
+.hero-photo-placeholder {
+  display: none;                 /* hidden by default, shown by onerror */
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 0 8px rgba(244, 165, 53, 0.15);
+  background: var(--bg-card);
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* --- Hero text --- */
+.hero-text {
+  max-width: 580px;
+}
+
+.hero-label {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.hero-name {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+  background: linear-gradient(135deg, #ffffff 0%, #c8d4ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-tagline {
+  font-size: 1.1rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1.1rem;
+}
+
+.hero-message {
+  font-size: 0.975rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.4rem;
+}
+
+/* Quick-facts list in hero */
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.hero-facts a {
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.hero-facts a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.fact-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* CTA button row */
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- 10. BIOGRAPHY SECTION ---------- */
+.bio-section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.bio-content {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bio-content p {
+  font-size: 0.975rem;
+  line-height: 1.85;
+  color: var(--text-muted);
+}
+
+/* ---------- 11. QUICK-LINKS / EXPLORE SECTION ---------- */
+.quick-links-section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.quick-links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.quick-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 28px rgba(244, 165, 53, 0.12);
+  text-decoration: none;
+}
+
+.qc-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.quick-card h3 {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+.quick-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* ---------- 12. HOMEPAGE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .hero {
+    padding: 3rem 0;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .hero-facts {
+    align-items: center;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-photo,
+  .hero-photo-placeholder {
+    width: 180px;
+    height: 180px;
+    font-size: 3rem;
+  }
+
+  .quick-links-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .quick-links-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================
+   PHASE 6 — CONTACT PAGE STYLES
+   ============================================================ */
+
+/* ---------- 35. CONTACT SECTION WRAPPER ---------- */
+.contact-section {
+  padding: 4rem 0 5rem;
+}
+
+/* ---------- 36. TWO-COLUMN LAYOUT (Flexbox) ---------- */
+.contact-layout {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+/* ---------- 37. LEFT — CONTACT INFO PANEL ---------- */
+.contact-info {
+  flex: 0 0 300px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.contact-info-title {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.contact-info-intro {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.contact-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.cd-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cd-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
+.cd-value {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+a.cd-value {
+  color: var(--accent);
+  transition: color var(--transition);
+}
+
+a.cd-value:hover {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.response-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.6;
+}
+
+/* ---------- 38. RIGHT — FORM WRAPPER ---------- */
+.contact-form-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 39. SUCCESS MESSAGE BOX ---------- */
+.form-success {
+  background: var(--bg-card);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 0 0 4px rgba(76, 175, 125, 0.1);
+}
+
+.success-icon {
+  font-size: 2.5rem;
+}
+
+.form-success h3 {
+  font-size: 1.2rem;
+  color: var(--success);
+  margin-bottom: 0;
+}
+
+.form-success p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 40. CONTACT FORM ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ---------- 41. FORM GROUP ---------- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.required-mark {
+  color: var(--error);
+  margin-left: 2px;
+}
+
+/* ---------- 42. FORM INPUTS & TEXTAREA ---------- */
+.form-input {
+  padding: 0.7rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(244, 165, 53, 0.18);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.65;
+}
+
+/* ---------- 43. FIELD VALIDATION STATES ---------- */
+/*
+  JS adds .field-error or .field-valid to the .form-group wrapper.
+  The CSS targets the .form-input inside using a descendant selector
+  so we only touch the wrapper class from JS — not the input itself.
+*/
+.field-error .form-input {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(224, 92, 92, 0.15);
+}
+
+.field-valid .form-input {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba(76, 175, 125, 0.12);
+}
+
+/* ---------- 44. INLINE ERROR MESSAGE ---------- */
+.form-error {
+  font-size: 0.78rem;
+  color: var(--error);
+  min-height: 1.1em;
+  line-height: 1.4;
+}
+
+/* ---------- 45. SUBMIT BUTTON ---------- */
+.form-submit-btn {
+  align-self: flex-start;
+  padding: 0.75rem 2rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- 46. CONTACT PAGE RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .contact-layout {
+    flex-direction: column;
+  }
+
+  .contact-info {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section { padding: 2.5rem 0 4rem; }
+
+  .form-success { padding: 1.75rem 1rem; }
+
+  .form-submit-btn {
+    width: 100%;
+    text-align: center;
+    align-self: stretch;
+  }
+}
+
+/* ---------- 47. PRINT MEDIA STYLES ---------- */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* Hide elements that are interactive, video/multimedia controls, or non-essential for paper */
+  .site-header,
+  .site-footer,
+  .btn,
+  .skip-link,
+  .hamburger,
+  .filter-tabs,
+  .add-task-form,
+  .btn-clear-all,
+  .task-delete,
+  .task-toggle,
+  .contact-form-wrapper,
+  .video-wrapper,
+  .media-intro {
+    display: none !important;
+  }
+
+  /* Ensure text colors are readable on white paper */
+  h1, h2, h3, h4, p, span, li, a {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+
+  /* Expand layout to full page width */
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main {
+    padding: 1rem 0 !important;
+  }
+
+  /* Clean up lists, grid, and borders for simple printing */
+  .projects-grid,
+  .skills-grid,
+  .quick-links-grid,
+  .contact-layout {
+    display: block !important;
+  }
+
+  .project-card,
+  .skill-card,
+  .quick-link-card,
+  .contact-info,
+  .planner-app {
+    background: transparent !important;
+    border: 1px solid #cccccc !important;
+    box-shadow: none !important;
+    margin-bottom: 2rem !important;
+    page-break-inside: avoid;
+    transform: none !important;
+  }
+
+  /* Custom timelines and markers */
+  .timeline::before {
+    background: #cccccc !important;
+  }
+
+  .timeline-marker {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+  }
+
+  /* Visual task done state for print */
+  .task-item--done .task-text {
+    text-decoration: line-through !important;
+    color: #666666 !important;
+  }
+}

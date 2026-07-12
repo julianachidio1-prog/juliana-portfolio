@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | Juliana Okoronkwo</title>
+  <meta name="description" content="Educational background, technical skills, career aspirations, and personal interests of Juliana Okoronkwo, Data Science student at MIVA Open University." />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Shared stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="nav-logo">Juliana O.</a>
+      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- =================== END SHARED HEADER ========================= -->
+
+
+  <main id="main-content">
+
+    <!-- ==================== PAGE BANNER ========================== -->
+    <!-- Reusable inner-page banner — same structure used on all inner pages -->
+    <section class="page-banner" aria-label="Page title">
+      <div class="container">
+        <h1 class="page-banner-title">About Me</h1>
+        <p class="page-banner-sub">Background, skills, and what I'm working towards</p>
+      </div>
+    </section>
+    <!-- ================= END PAGE BANNER ========================= -->
+
+
+    <!-- =================== EDUCATION SECTION ===================== -->
+    <section class="about-section" aria-labelledby="edu-heading">
+      <div class="container">
+        <h2 id="edu-heading" class="section-title">Educational Background</h2>
+
+        <!-- Vertical timeline — pure CSS, no JS -->
+        <ol class="timeline" aria-label="Education timeline">
+
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-body">
+              <div class="timeline-header">
+                <h3 class="timeline-role">B.Sc. Data Science</h3>
+                <span class="timeline-badge timeline-badge--current">In Progress</span>
+              </div>
+              <p class="timeline-org">MIVA Open University</p>
+              <p class="timeline-date">2025 &ndash; Present</p>
+              <p class="timeline-detail">
+                Enrolled in the Data Science programme with a focus on building strong
+                foundations in statistics, programming, and data analysis. Coursework
+                includes COS 106 (Introduction to Web Technologies), which is where
+                this portfolio comes from. The online format suits me because I can go
+                at the pace that makes things actually stick.
+              </p>
+              <!-- Relevant courses list — "at least one list" cross-page requirement -->
+              <ul class="course-list">
+                <li>COS 106 — Introduction to Web Technologies</li>
+                <li>STA 101 — Introduction to Statistics</li>
+                <li>MTH 110 — Calculus for Data Science</li>
+                <li>CSC 101 — Fundamentals of Computer Science</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-body">
+              <div class="timeline-header">
+                <h3 class="timeline-role">West African Senior School Certificate (WASSCE)</h3>
+                <span class="timeline-badge">Completed</span>
+              </div>
+              <p class="timeline-org">Secondary School, Nigeria</p>
+              <p class="timeline-date">Completed 2024</p>
+              <p class="timeline-detail">
+                Completed with credits in Mathematics, English Language, Biology,
+                Physics, and Chemistry. Mathematics was consistently the subject I
+                found most interesting, which is probably why Data Science ended up
+                being a natural fit.
+              </p>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+    <!-- ================ END EDUCATION SECTION ==================== -->
+
+
+    <!-- ================ CAREER ASPIRATIONS SECTION =============== -->
+    <section class="about-section about-section--alt" aria-labelledby="aspirations-heading">
+      <div class="container">
+        <h2 id="aspirations-heading" class="section-title">Career Aspirations</h2>
+
+        <div class="aspirations-grid">
+
+          <article class="aspiration-card">
+            <span class="asp-icon" aria-hidden="true">🌾</span>
+            <h3>Agricultural Data Analysis</h3>
+            <p>
+              Nigeria has a massive smallholder farming sector with very little data
+              infrastructure around it. I want to eventually work with organisations
+              building tools that help farmers make better decisions using real
+              local data, not models trained on foreign datasets that don't account
+              for the conditions here.
+            </p>
+          </article>
+
+          <article class="aspiration-card">
+            <span class="asp-icon" aria-hidden="true">🏥</span>
+            <h3>Public Health Analytics</h3>
+            <p>
+              Disease surveillance and outbreak prediction are areas where even
+              basic data infrastructure can make a big difference. I'm interested
+              in how epidemiological data is collected and processed, and in the
+              long run I'd like to contribute to projects in that space in West Africa.
+            </p>
+          </article>
+
+          <article class="aspiration-card">
+            <span class="asp-icon" aria-hidden="true">📈</span>
+            <h3>Near-Term: Data Analyst Role</h3>
+            <p>
+              Before any of that, the realistic next step is landing a junior data
+              analyst position after graduation. That means getting comfortable with
+              Python and SQL, building a portfolio of real projects, and being able
+              to explain findings clearly to people who are not data scientists.
+              That last part is harder than it sounds.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============= END CAREER ASPIRATIONS SECTION ============== -->
+
+
+    <!-- =================== SKILLS SECTION ======================== -->
+    <!--
+      CSS Skill Bars — no JavaScript used here.
+      The --bar-width custom property on each .skill-bar-fill controls
+      how far the bar animates. Animation is triggered by the CSS
+      @keyframes 'grow-bar' defined in style.css.
+    -->
+    <section class="about-section" aria-labelledby="skills-heading">
+      <div class="container">
+        <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+        <p class="skills-note">
+          These reflect where I genuinely am right now, not where I'm hoping
+          to be. Some of these I've only just started.
+        </p>
+
+        <!-- Skills Grid — uses CSS Grid (satisfies Grid requirement for this page) -->
+        <div class="skills-grid">
+
+          <!-- Programming -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Programming</h3>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">Python</span>
+                <span class="skill-percent">55%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Python skill level 55%">
+                <div class="skill-bar-fill" style="--bar-width: 55%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-percent">35%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript skill level 35%">
+                <div class="skill-bar-fill" style="--bar-width: 35%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">SQL (basics)</span>
+                <span class="skill-percent">40%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="SQL skill level 40%">
+                <div class="skill-bar-fill" style="--bar-width: 40%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web Technologies -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Web Technologies</h3>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">HTML5</span>
+                <span class="skill-percent">72%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 skill level 72%">
+                <div class="skill-bar-fill" style="--bar-width: 72%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">CSS3</span>
+                <span class="skill-percent">65%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="CSS3 skill level 65%">
+                <div class="skill-bar-fill" style="--bar-width: 65%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">Git / GitHub</span>
+                <span class="skill-percent">30%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Git skill level 30%">
+                <div class="skill-bar-fill" style="--bar-width: 30%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Tools -->
+          <div class="skill-group">
+            <h3 class="skill-group-title">Data Tools</h3>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">Microsoft Excel</span>
+                <span class="skill-percent">70%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Excel skill level 70%">
+                <div class="skill-bar-fill" style="--bar-width: 70%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">Matplotlib / Seaborn</span>
+                <span class="skill-percent">30%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="Matplotlib skill level 30%">
+                <div class="skill-bar-fill" style="--bar-width: 30%"></div>
+              </div>
+            </div>
+
+            <div class="skill-item">
+              <div class="skill-label-row">
+                <span class="skill-name">Statistics</span>
+                <span class="skill-percent">50%</span>
+              </div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Statistics skill level 50%">
+                <div class="skill-bar-fill" style="--bar-width: 50%"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- end .skills-grid -->
+      </div>
+    </section>
+    <!-- ================= END SKILLS SECTION ====================== -->
+
+
+    <!-- ================== HOBBIES SECTION ======================== -->
+    <section class="about-section about-section--alt" aria-labelledby="hobbies-heading">
+      <div class="container">
+        <h2 id="hobbies-heading" class="section-title">Hobbies &amp; Interests</h2>
+
+        <ul class="hobbies-list">
+          <li class="hobby-card">
+            <span class="hobby-icon" aria-hidden="true">📚</span>
+            <div>
+              <h3>Reading</h3>
+              <p>
+                Mostly non-fiction. I've been working through books on behavioural
+                economics and African history lately. I like books that make me
+                argue with the author in my head.
+              </p>
+            </div>
+          </li>
+
+          <li class="hobby-card">
+            <span class="hobby-icon" aria-hidden="true">🍲</span>
+            <div>
+              <h3>Cooking</h3>
+              <p>
+                I've been learning to cook Nigerian dishes properly, not just the
+                ones that are impossible to mess up. Egusi soup has been my most
+                ambitious attempt so far. Results have been mixed.
+              </p>
+            </div>
+          </li>
+
+          <li class="hobby-card">
+            <span class="hobby-icon" aria-hidden="true">🎵</span>
+            <div>
+              <h3>Music</h3>
+              <p>
+                Afrobeats mostly, but also a lot of jazz and some older highlife.
+                I find it easier to focus when there's music playing in the
+                background, which probably sounds counterintuitive for studying.
+              </p>
+            </div>
+          </li>
+
+          <li class="hobby-card">
+            <span class="hobby-icon" aria-hidden="true">🧩</span>
+            <div>
+              <h3>Puzzles &amp; Logic Games</h3>
+              <p>
+                Word puzzles, Sudoku, that sort of thing. I think it's part of
+                the same instinct that draws me to data — the satisfaction of
+                finding a pattern that was hiding in plain sight.
+              </p>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+    <!-- ================ END HOBBIES SECTION ====================== -->
+
+  </main>
+
+
+  <!-- ===================== SHARED FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        &copy; 2025 Juliana Okoronkwo | Matric No: 2025/B/DSC/0197 |
+        <a href="mailto:j.okoronkwo6722@miva.edu.ng">j.okoronkwo6722@miva.edu.ng</a>
+      </p>
+      <p>Data Science | MIVA Open University | COS 106 Portfolio</p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER ======================== -->
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>

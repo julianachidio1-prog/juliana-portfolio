@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juliana Okoronkwo | Data Science Portfolio</title>
+  <meta name="description" content="Personal academic portfolio of Juliana Okoronkwo, Data Science student at MIVA Open University. Matric No: 2025/B/DSC/0197." />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Shared stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ===================== SHARED HEADER / NAV =====================
+       This exact block appears on every page.
+       main.js auto-highlights the active link based on filename.
+   ================================================================== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="nav-logo">Juliana O.</a>
+
+      <!-- Hamburger button — shown only on screens below 768px.
+           JS in main.js toggles .open on this button and .nav-links. -->
+      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Main navigation -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- =================== END SHARED HEADER ========================= -->
+
+
+  <main id="main-content">
+
+    <!-- ==================== HERO SECTION ========================== -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container hero-inner">
+
+        <!-- Profile photo.
+             Replace assets/images/profile.jpg with your actual photo.
+             Keep the alt text descriptive — it's a grading requirement. -->
+        <div class="hero-photo-wrapper">
+          <img
+            src="assets/images/profile.jpg"
+            alt="Portrait of Juliana Okoronkwo, Data Science student at MIVA Open University"
+            class="hero-photo"
+            width="260"
+            height="260"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback avatar shown when profile.jpg is not yet in place -->
+          <div class="hero-photo-placeholder" aria-hidden="true">
+            <span>JO</span>
+          </div>
+        </div>
+
+        <!-- Hero text -->
+        <div class="hero-text">
+          <span class="hero-label">Hi, I'm</span>
+          <h1 class="hero-name">Juliana Okoronkwo</h1>
+          <p class="hero-tagline">Data Science student at MIVA Open University</p>
+
+          <!-- Welcome message — written in Juliana's voice, not corporate copy -->
+          <p class="hero-message">
+            Welcome to my portfolio. I built this site as part of my COS 106 coursework,
+            but it's also become a place I'm using to document what I'm actually learning.
+            Data Science is still fairly new to me but I find myself spending more time
+            on it than on anything else, so that feels like a good sign.
+          </p>
+
+          <!-- Quick facts list — satisfies "at least one list" requirement -->
+          <ul class="hero-facts">
+            <li><span class="fact-icon" aria-hidden="true">🎓</span> MIVA Open University</li>
+            <li><span class="fact-icon" aria-hidden="true">📊</span> B.Sc. Data Science</li>
+            <li><span class="fact-icon" aria-hidden="true">🪪</span> 2025/B/DSC/0197</li>
+            <li><span class="fact-icon" aria-hidden="true">📧</span>
+              <a href="mailto:j.okoronkwo6722@miva.edu.ng">j.okoronkwo6722@miva.edu.ng</a>
+            </li>
+          </ul>
+
+          <!-- CTA buttons -->
+          <div class="hero-cta">
+            <a href="projects.html" class="btn btn-primary">See My Projects</a>
+            <a href="about.html" class="btn btn-outline">About Me</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ================== END HERO SECTION ======================== -->
+
+
+    <!-- ==================== BIOGRAPHY SECTION ===================== -->
+    <section class="bio-section" aria-labelledby="bio-heading">
+      <div class="container">
+
+        <h2 id="bio-heading" class="section-title">A Bit About Me</h2>
+
+        <div class="bio-content">
+          <!-- Four short paragraphs — natural tone, not generic filler.
+               Mentions Data Science focus and MIVA Open University. -->
+          <p>
+            I'm currently in my first year at MIVA Open University studying Data Science,
+            and if I'm being honest, I didn't fully know what that meant when I enrolled.
+            I knew it involved data and probably a lot of spreadsheets. It's turned out to
+            be much more interesting than that.
+          </p>
+
+          <p>
+            The thing that keeps pulling me in is pattern recognition. Not just in data but
+            in everyday things. I find myself wondering why certain trends emerge in social
+            media, how recommendation systems figure out what you want before you do, and
+            whether the same ideas could be applied to something more grounded, like
+            agriculture or public health in Nigeria. Those are the problems I want to
+            eventually work on.
+          </p>
+
+          <p>
+            Right now I'm focusing on getting the fundamentals solid. That means statistics,
+            Python basics, and learning how the web actually works through courses like
+            COS 106. I'd rather understand a concept properly than rush through a syllabus,
+            so my pace is deliberate. This portfolio is one way I'm holding myself
+            accountable to that.
+          </p>
+
+          <p>
+            Outside of coursework, I read a lot, mostly non-fiction, and I've been slowly
+            learning to cook Nigerian dishes I always assumed were too complicated to attempt
+            at home. Some experiments have gone better than others.
+          </p>
+        </div>
+
+      </div>
+    </section>
+    <!-- ================ END BIOGRAPHY SECTION ===================== -->
+
+
+    <!-- ================== QUICK LINKS SECTION ===================== -->
+    <section class="quick-links-section" aria-labelledby="quick-links-heading">
+      <div class="container">
+        <h2 id="quick-links-heading" class="section-title">Explore the Site</h2>
+        <div class="quick-links-grid">
+
+          <a href="about.html" class="quick-card">
+            <span class="qc-icon" aria-hidden="true">🧑‍🎓</span>
+            <h3>About Me</h3>
+            <p>Skills, education, aspirations, and what I do when I'm not studying.</p>
+          </a>
+
+          <a href="projects.html" class="quick-card">
+            <span class="qc-icon" aria-hidden="true">💻</span>
+            <h3>Projects</h3>
+            <p>Coursework and personal projects I've put together so far.</p>
+          </a>
+
+          <a href="planner.html" class="quick-card">
+            <span class="qc-icon" aria-hidden="true">📝</span>
+            <h3>Academic Planner</h3>
+            <p>A task tracker I built from scratch using vanilla JavaScript.</p>
+          </a>
+
+          <a href="contact.html" class="quick-card">
+            <span class="qc-icon" aria-hidden="true">✉️</span>
+            <h3>Contact</h3>
+            <p>Drop me a message if you'd like to get in touch.</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+    <!-- ============= END QUICK LINKS SECTION ====================== -->
+
+  </main>
+
+
+  <!-- ===================== SHARED FOOTER ========================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        &copy; 2025 Juliana Okoronkwo | Matric No: 2025/B/DSC/0197 |
+        <a href="mailto:j.okoronkwo6722@miva.edu.ng">j.okoronkwo6722@miva.edu.ng</a>
+      </p>
+      <p>Data Science | MIVA Open University | COS 106 Portfolio</p>
+    </div>
+  </footer>
+  <!-- =================== END SHARED FOOTER ======================== -->
+
+  <!-- Shared JS: hamburger menu toggle + active nav link -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
